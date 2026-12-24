@@ -107,7 +107,7 @@ export default function HomePage() {
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex items-center justify-center gap-4 mb-20 fade-up fade-up-delay-5">
+            <div className="flex items-center justify-center gap-4 mb-8 fade-up fade-up-delay-5">
               <Link href="/about" className="btn-primary">
                 {t('hero.cta1')}
                 <ArrowRight size={16} />
@@ -116,6 +116,15 @@ export default function HomePage() {
                 {t('hero.cta2')}
               </Link>
             </div>
+
+            <a
+              href={locale === 'zh' ? '/winter-2027/index.html' : '/winter-2027/index-en.html'}
+              className="inline-flex max-w-full items-center justify-center gap-3 mb-8 px-5 py-3 rounded-xl bg-[rgba(76,201,240,0.08)] border border-[rgba(76,201,240,0.35)] text-[#4cc9f0] font-semibold hover:bg-[rgba(76,201,240,0.16)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cc9f0]"
+            >
+              <Calendar size={20} className="shrink-0" aria-hidden="true" />
+              {locale === 'zh' ? '2027Q1活动计划' : '2027 Q1 Event Plan'}
+              <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
+            </a>
 
             {/* Stats — enhanced cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 fade-up fade-up-delay-6">
@@ -286,3 +295,4 @@ export default function HomePage() {
     </div>
   );
 }
+

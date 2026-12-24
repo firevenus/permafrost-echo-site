@@ -99,9 +99,10 @@ export const activityCatalog: Record<string, ActivityCatalogEntry> = {
   },
   'ggj-2027': {
     id: 'ggj-2027',
-    dateLabel: '2027-02',
-    sortDate: '2027-02-01',
-    statusFallback: 'upcoming',
+    dateLabel: '2027-01-22 — 01-24',
+    sortDate: '2027-01-22',
+    startDate: '2027-01-22',
+    endDate: '2027-01-24',
   },
 };
 
@@ -136,3 +137,4 @@ export function getActivityCatalogEntry(id: string): ActivityCatalogEntry {
   }
   return entry;
 }
+

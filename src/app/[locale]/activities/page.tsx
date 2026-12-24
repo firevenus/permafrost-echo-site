@@ -84,6 +84,16 @@ export default function ActivitiesPage() {
 
       <section className="pb-4 relative overflow-hidden">
         <div className="page-container relative">
+          <a
+            href={locale === 'zh' ? '/winter-2027/index.html' : '/winter-2027/index-en.html'}
+            className="glass-card p-5 mb-6 flex flex-wrap items-center justify-between gap-4 no-underline group border border-[#4cc9f0]/30"
+          >
+            <span className="flex items-center gap-3 font-semibold text-[#edf2fa]">
+              <Calendar size={22} className="text-[#4cc9f0] shrink-0" aria-hidden="true" />
+              {locale === 'zh' ? '2027Q1活动计划' : '2027 Q1 Event Plan'}
+            </span>
+            <ArrowRight size={20} className="text-[#4cc9f0] shrink-0" aria-hidden="true" />
+          </a>
           <div className="activity-series-summary glass-card">
             <div>
               <span className="section-label">{locale === 'zh' ? '持续举办' : 'Recurring programme'}</span>
@@ -231,3 +241,4 @@ export default function ActivitiesPage() {
     </div>
   );
 }
+
