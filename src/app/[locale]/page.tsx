@@ -6,6 +6,7 @@ import { Link } from '@/i18n/routing';
 import { getCompletedActivities, getUpcomingActivities, getStats } from '@/lib/data';
 import { BRAND_SLOGAN_EN, BRAND_SLOGAN_ZH } from '@/lib/brand';
 import type { Locale } from '@/i18n/routing';
+import styles from './winter-banner.module.css';
 import { ArrowRight, Calendar, MapPin, Gamepad2, Palette, GraduationCap, Images } from 'lucide-react';
 
 export const runtime = 'edge';
@@ -29,6 +30,38 @@ export default function HomePage() {
 
   return (
     <div>
+      {/* The seasonal landing page is the first content below the existing site navigation. */}
+      <section className={styles.section}>
+        <a
+          href={locale === 'zh' ? '/winter-2027/index.html' : '/winter-2027/index-en.html'}
+          className={styles.banner}
+          lang={locale === 'zh' ? 'zh-CN' : 'en'}
+          data-testid="winter-2027-banner"
+        >
+          <Image
+            src="/winter-2027/assets/winter-star.webp"
+            alt=""
+            fill
+            priority
+            unoptimized
+            sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1528px) calc(100vw - 48px), 1480px"
+            className={styles.image}
+          />
+          <span className={styles.shade} aria-hidden="true" />
+          <div className={styles.copy}>
+            <span className={styles.brand}>{locale === 'zh' ? '「冻土回声」' : 'PERMAFROST ECHO'}</span>
+            <span className={styles.title}>
+              <span className={styles.year}>{locale === 'zh' ? '2027Q1' : '2027 Q1'}</span>
+              <span>{locale === 'zh' ? '活动计划' : 'EVENT PLAN'}</span>
+            </span>
+            <span className={styles.action}>
+              {locale === 'zh' ? '查看活动' : 'Explore events'}
+              <ArrowRight size={18} aria-hidden="true" />
+            </span>
+          </div>
+        </a>
+      </section>
+
       {/* ========== Hero Section ========== */}
       <section className="relative overflow-hidden min-h-[calc(100dvh-64px)] flex items-center">
         {/* Deep space background with permafrost grid */}
@@ -116,15 +149,6 @@ export default function HomePage() {
                 {t('hero.cta2')}
               </Link>
             </div>
-
-            <a
-              href={locale === 'zh' ? '/winter-2027/index.html' : '/winter-2027/index-en.html'}
-              className="inline-flex max-w-full items-center justify-center gap-3 mb-8 px-5 py-3 rounded-xl bg-[rgba(76,201,240,0.08)] border border-[rgba(76,201,240,0.35)] text-[#4cc9f0] font-semibold hover:bg-[rgba(76,201,240,0.16)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cc9f0]"
-            >
-              <Calendar size={20} className="shrink-0" aria-hidden="true" />
-              {locale === 'zh' ? '2027Q1活动计划' : '2027 Q1 Event Plan'}
-              <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
-            </a>
 
             {/* Stats — enhanced cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 fade-up fade-up-delay-6">
